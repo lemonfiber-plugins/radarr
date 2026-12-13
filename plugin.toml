@@ -36,9 +36,9 @@ RADARR__AUTH__APIKEY = { secret = "upstream-key" }
 [[service]]
 id          = "radarr-adapter"
 name        = "Radarr adapter"
-image       = "ghcr.io/lemonfiber/radarr-adapter"
-digest      = "sha256:20e063f059f1ef523d72b2cb5f9af76ed085972e180766d8c979f95a0ab30700"
-tag         = "main-fa1752207b9e"
+image       = "ghcr.io/lemonfiber-plugins/radarr"
+digest      = "sha256:5c557a9a9624f18bc4b1c669511b200c8f763adb3274f165f0326c7c4bb3b635"
+tag         = "main-f816a635f455"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull and library.curate contracts by calling Radarr, beside it, with the key lemonfiber minted for it."
