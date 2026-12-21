@@ -22,6 +22,8 @@ listens     = 7878
 health      = { kind = "http", path = "/ping", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 300
+stand_ins   = { "api.radarr.video" = "stand-ins/api.radarr.video.json", "radarr.servarr.com" = "stand-ins/radarr.servarr.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "film metadata providers"
 asks_for    = "Reads titles, release dates and artwork for the films in your library and the ones you add."
 takes_data  = true
@@ -32,6 +34,7 @@ replaces    = "radarr"
 
 [service.env]
 RADARR__AUTH__APIKEY = { secret = "upstream-key" }
+RADARR__LOG__ANALYTICSENABLED = "False"
 
 [[service]]
 id          = "radarr-adapter"
@@ -44,7 +47,7 @@ reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull and library.curate contracts by calling Radarr, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.pull@1", "library.curate@1"]
+speaks      = ["indexer.pull@1.1", "library.curate@1.11"]
 fronts      = "radarr"
 provides    = ["library.curate"]
 upstream    = { api_key = { secret = "upstream-key" } }
